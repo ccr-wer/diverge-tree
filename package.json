@@ -1,0 +1,53 @@
+{
+  "name": "dsh-skill-diverge-steps-tree",
+  "version": "1.0.0",
+  "description": "发散-细化-动态工作树：先宽度优先枚举场景，再细化为九列步骤（两维口径），最终生成自包含交互式 HTML 工作树（可折叠、状态着色、勾选进度、可搜索）。不生成文档，只生成动态树图。提供 diverge_steps_tree 模型工具与 /diverge 人类命令，技能内容兼容任何 Agent Skills 标准宿主。",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "author": "ccr-wer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ccr-wer/diverge-tree.git"
+  },
+  "homepage": "https://github.com/ccr-wer/diverge-tree#readme",
+  "bugs": {
+    "url": "https://github.com/ccr-wer/diverge-tree/issues"
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "skill",
+    "agent-skills",
+    "workflow",
+    "task-tree",
+    "work-breakdown",
+    "mindmap",
+    "plan-and-execute"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node test/entry.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "skills/",
+    "examples/",
+    "README.md",
+    "CHANGELOG.md"
+  ]
+}

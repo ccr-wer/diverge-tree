@@ -1,0 +1,179 @@
+{
+  "project": "开源一个命令行图片压缩工具",
+  "tagline": "从想法到发布 v1.0 的完整拆解示例",
+  "generated": "2026-11-26",
+  "branches": [
+    {
+      "id": "B1",
+      "name": "功能内核",
+      "note": "工具真正干活的部分",
+      "capabilities": [
+        {
+          "id": "FN-B1-01",
+          "name": "单图压缩",
+          "note": "核心功能：输入一张图输出压缩后的图",
+          "dim_a": "做",
+          "dim_b": "真实数据",
+          "steps": [
+            { "id": "FN-B1-01-01", "name": "解析输入参数", "trigger": "用户执行命令", "actor": "工具", "action": "读取路径、质量参数并校验", "impl": "命令行参数解析模块", "data": "参数对象", "error": "参数缺失时输出用法说明并退出" },
+            { "id": "FN-B1-01-02", "name": "执行压缩", "trigger": "参数校验通过", "actor": "工具", "action": "调用图像库压缩并写出到目标路径", "impl": "图像处理库封装层", "data": "临时文件与目标文件", "error": "磁盘不足时回滚并提示" },
+            { "id": "FN-B1-01-03", "name": "输出压缩报告", "trigger": "压缩完成", "actor": "工具", "action": "打印前后体积与压缩率", "impl": "标准输出格式化", "data": "统计对象", "error": "静默模式下跳过输出" }
+          ]
+        },
+        {
+          "id": "FN-B1-02",
+          "name": "批量压缩",
+          "note": "目录级批处理",
+          "dim_a": "做",
+          "dim_b": "真实数据",
+          "steps": [
+            { "id": "FN-B1-02-01", "name": "扫描目录", "trigger": "输入为目录", "actor": "工具", "action": "递归收集符合扩展名的文件清单", "impl": "文件遍历模块", "data": "文件清单", "error": "目录不存在时直接报错退出" },
+            { "id": "FN-B1-02-02", "name": "并发压缩", "trigger": "清单非空", "actor": "工具", "action": "按并发上限逐个压缩并汇总失败项", "impl": "并发调度模块", "data": "逐文件结果", "error": "单文件失败不中断批次，记入失败清单" },
+            { "id": "FN-B1-02-03", "name": "生成批次总结", "trigger": "批次结束", "actor": "工具", "action": "输出成功数、失败数与总节省体积", "impl": "汇总格式化模块", "data": "批次统计", "error": "全部失败时以非零码退出" }
+          ]
+        },
+        {
+          "id": "FN-B1-03",
+          "name": "格式转换",
+          "note": "压缩时顺带转格式",
+          "dim_a": "预留",
+          "dim_b": "仅界面静态展示",
+          "steps": [
+            { "id": "FN-B1-03-01", "name": "设计转换参数位", "trigger": "本期不实现", "actor": "工具", "action": "参数结构中预留目标格式字段", "impl": "参数结构定义", "data": "参数对象", "error": "不适用" },
+            { "id": "FN-B1-03-02", "name": "帮助文案占位", "trigger": "本期不实现", "actor": "工具", "action": "帮助信息标注「开发中」", "impl": "帮助文案模板", "data": "文案常量", "error": "不适用" },
+            { "id": "FN-B1-03-03", "name": "接口预留验收", "trigger": "v1.1 启动时", "actor": "维护者", "action": "确认预留字段可直接接入转换模块", "impl": "设计评审", "data": "设计笔记", "error": "不适用" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "工程质量",
+      "note": "保证改得动、测得出",
+      "capabilities": [
+        {
+          "id": "FN-B2-01",
+          "name": "单元测试",
+          "note": "核心逻辑全覆盖",
+          "dim_a": "做",
+          "dim_b": "真实数据",
+          "steps": [
+            { "id": "FN-B2-01-01", "name": "建立测试骨架", "trigger": "仓库初始化", "actor": "维护者", "action": "接入测试框架并接入持续集成", "impl": "测试框架配置", "data": "CI 配置文件", "error": "CI 失败时阻断合并" },
+            { "id": "FN-B2-01-02", "name": "覆盖压缩内核", "trigger": "内核合并前", "actor": "维护者", "action": "为压缩、并发、参数解析补测试", "impl": "单元测试用例", "data": "测试报告", "error": "覆盖率低于阈值阻断合并" },
+            { "id": "FN-B2-01-03", "name": "回归基线", "trigger": "每次发版前", "actor": "维护者", "action": "全量跑测试并记录基线", "impl": "CI 流水线", "data": "基线报告", "error": "回归失败时延期发版" }
+          ]
+        },
+        {
+          "id": "FN-B2-02",
+          "name": "示例与文档",
+          "note": "让新人五分钟上手",
+          "dim_a": "做",
+          "dim_b": "真实数据",
+          "steps": [
+            { "id": "FN-B2-02-01", "name": "编写快速上手", "trigger": "首个可用版本", "actor": "维护者", "action": "README 给出三行命令示例", "impl": "README 模板", "data": "文档页面", "error": "示例命令失效时由 CI 检出" },
+            { "id": "FN-B2-02-02", "name": "示例图片仓库", "trigger": "文档就绪", "actor": "维护者", "action": "附带可压缩的示例图", "impl": "examples 目录", "data": "示例文件", "error": "不适用" },
+            { "id": "FN-B2-02-03", "name": "常见问题清单", "trigger": "首个 Issue 出现", "actor": "维护者", "action": "沉淀高频问题到 FAQ", "impl": "FAQ 页面", "data": "FAQ 文档", "error": "不适用" }
+          ]
+        },
+        {
+          "id": "FN-B2-03",
+          "name": "性能基准",
+          "note": "用数据说话",
+          "dim_a": "预留",
+          "dim_b": "不适用",
+          "steps": [
+            { "id": "FN-B2-03-01", "name": "定义基准指标", "trigger": "v1.1 启动时", "actor": "维护者", "action": "确定耗时与压缩率两项指标口径", "impl": "基准脚本设计", "data": "指标定义文档", "error": "不适用" },
+            { "id": "FN-B2-03-02", "name": "基准脚本占位", "trigger": "本期不实现", "actor": "维护者", "action": "仓库留 benchmark 目录与说明", "impl": "占位说明文件", "data": "目录结构", "error": "不适用" },
+            { "id": "FN-B2-03-03", "name": "首次基准报告", "trigger": "脚本实现后", "actor": "维护者", "action": "发布首份基准数据", "impl": "基准运行记录", "data": "基准报告", "error": "不适用" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "发布运营",
+      "note": "让用户找得到、装得上",
+      "capabilities": [
+        {
+          "id": "FN-B3-01",
+          "name": "包发布",
+          "note": "发到公共注册源",
+          "dim_a": "做",
+          "dim_b": "真实数据",
+          "steps": [
+            { "id": "FN-B3-01-01", "name": "注册账号与命名核查", "trigger": "首次发布前", "actor": "维护者", "action": "确认包名可用并配置双因素认证", "impl": "注册源账号体系", "data": "账号凭据", "error": "包名冲突时改名并全库替换" },
+            { "id": "FN-B3-01-02", "name": "首次发布", "trigger": "版本冻结", "actor": "维护者", "action": "打标签并发布 1.0.0", "impl": "发布流水线", "data": "版本记录", "error": "发布失败时撤回标签修复后重发" },
+            { "id": "FN-B3-01-03", "name": "安装验证", "trigger": "发布完成", "actor": "维护者", "action": "在干净环境全局安装并跑冒烟用例", "impl": "冒烟脚本", "data": "验证记录", "error": "安装失败时立即发补丁版本" }
+          ]
+        },
+        {
+          "id": "FN-B3-02",
+          "name": "社区反馈",
+          "note": "Issue 与贡献管理",
+          "dim_a": "做",
+          "dim_b": "真实数据",
+          "steps": [
+            { "id": "FN-B3-02-01", "name": "配置反馈模板", "trigger": "仓库公开前", "actor": "维护者", "action": "启用 Issue 与 PR 模板", "impl": "仓库模板配置", "data": "模板文件", "error": "不适用" },
+            { "id": "FN-B3-02-02", "name": "响应与分诊", "trigger": "反馈进入", "actor": "维护者", "action": "48 小时内分诊并打标签", "impl": "分诊流程约定", "data": "Issue 状态", "error": "超时未响应的反馈在周报中补处理" },
+            { "id": "FN-B3-02-03", "name": "贡献者指引", "trigger": "首个外部 PR 前", "actor": "维护者", "action": "提供开发环境搭建与提交规范", "impl": "贡献文档", "data": "CONTRIBUTING 文件", "error": "不适用" }
+          ]
+        },
+        {
+          "id": "FN-B3-03",
+          "name": "版本通告",
+          "note": "发版要有说明",
+          "dim_a": "预留",
+          "dim_b": "不适用",
+          "steps": [
+            { "id": "FN-B3-03-01", "name": "通告渠道设计", "trigger": "社区初具规模时", "actor": "维护者", "action": "确定通告发布渠道与频率", "impl": "运营方案", "data": "方案文档", "error": "不适用" },
+            { "id": "FN-B3-03-02", "name": "变更日志自动化", "trigger": "通告启用前", "actor": "维护者", "action": "从提交记录自动生成更新说明", "impl": "变更日志工具链", "data": "CHANGELOG 文件", "error": "不适用" },
+            { "id": "FN-B3-03-03", "name": "首份版本通告", "trigger": "机制就绪后", "actor": "维护者", "action": "发布 1.0.0 通告", "impl": "通告模板", "data": "通告文稿", "error": "不适用" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "name": "明确不做",
+      "note": "防止范围膨胀",
+      "capabilities": [
+        {
+          "id": "FN-B4-01",
+          "name": "图形界面",
+          "note": "坚持纯命令行",
+          "dim_a": "不做",
+          "dim_b": "不适用",
+          "steps": [
+            { "id": "FN-B4-01-01", "name": "范围声明", "trigger": "仓库公开前", "actor": "维护者", "action": "README 明确不做图形界面", "impl": "范围声明文案", "data": "README 段落", "error": "相关请求统一引导到 Issue 区讨论" },
+            { "id": "FN-B4-01-02", "name": "架构不预留", "trigger": "内核设计时", "actor": "维护者", "action": "不为界面预留抽象层", "impl": "设计决策记录", "data": "决策文档", "error": "不适用" },
+            { "id": "FN-B4-01-03", "name": "定期复议", "trigger": "每半年", "actor": "维护者", "action": "复盘是否维持该决策", "impl": "复盘例会", "data": "复盘记录", "error": "不适用" }
+          ]
+        },
+        {
+          "id": "FN-B4-02",
+          "name": "云同步压缩",
+          "note": "不做云端服务",
+          "dim_a": "不做",
+          "dim_b": "不适用",
+          "steps": [
+            { "id": "FN-B4-02-01", "name": "范围声明", "trigger": "仓库公开前", "actor": "维护者", "action": "README 明确纯本地运行", "impl": "范围声明文案", "data": "README 段落", "error": "不适用" },
+            { "id": "FN-B4-02-02", "name": "隐私红线", "trigger": "任何功能设计时", "actor": "维护者", "action": "禁止用户图片离开本机", "impl": "设计红线检查", "data": "设计评审记录", "error": "触碰红线的设计直接否决" },
+            { "id": "FN-B4-02-03", "name": "对外说明口径", "trigger": "被问及时", "actor": "维护者", "action": "以隐私为理由统一答复", "impl": "FAQ 条目", "data": "FAQ 文档", "error": "不适用" }
+          ]
+        },
+        {
+          "id": "FN-B4-03",
+          "name": "自动更新",
+          "note": "工具保持简单，更新交给包管理器",
+          "dim_a": "不做",
+          "dim_b": "不适用",
+          "steps": [
+            { "id": "FN-B4-03-01", "name": "范围声明", "trigger": "仓库公开前", "actor": "维护者", "action": "README 明确不内置自动更新", "impl": "范围声明文案", "data": "README 段落", "error": "不适用" },
+            { "id": "FN-B4-03-02", "name": "升级口径", "trigger": "被问及时", "actor": "维护者", "action": "引导用户用包管理器升级", "impl": "FAQ 条目", "data": "FAQ 文档", "error": "不适用" },
+            { "id": "FN-B4-03-03", "name": "决策留痕", "trigger": "范围声明定稿时", "actor": "维护者", "action": "记录不做自动更新的理由", "impl": "设计决策记录", "data": "决策文档", "error": "不适用" }
+          ]
+        }
+      ]
+    }
+  ]
+}

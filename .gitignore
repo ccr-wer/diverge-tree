@@ -1,0 +1,17 @@
+# 测试与临时产物
+*.log
+*.tmp
+_tmp/
+.DS_Store
+
+# 编辑器
+.vscode/
+.idea/
+
+# 本地进度备份（工作树 HTML 的导出文件等）
+*progress*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
